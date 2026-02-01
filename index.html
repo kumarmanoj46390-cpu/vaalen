@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #f7c6d0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 40px 30px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  .emoji {
+    font-size: 60px;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-bottom: 30px;
+    color: #222;
+  }
+
+  .buttons {
+    position: relative;
+    height: 60px;
+  }
+
+  button {
+    border: none;
+    cursor: pointer;
+    border-radius: 30px;
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+
+  #yes {
+    background: #ff4d79;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  #no {
+    background: #eee;
+    color: #333;
+    position: absolute;
+    right: 0;
+  }
+
+  .hint {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #666;
+  }
+
+  .confetti {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: red;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-10px); }
+    to { transform: translateY(110vh); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="emoji">🐱💖</div>
+  <h2>afreen will you be my valentine?</h2>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div class="hint">"No" seems a bit shy 😈</div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+
+  noBtn.addEventListener("mouseenter", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 100 - 50;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="
+        background:#f7c6d0;
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        font-family:-apple-system;
+        text-align:center;">
+        <h1> THANK YOU FOR BEING MY VALENTINE
+         I WILL GIVE YOU A PRINCESS TREATMENT AND MY LOVE ON YOU IS FOREVER AFREEN LOVE YOU SOOO MUCHH!!!! 💖💖💖💖</h1>
+
+              </div>
+    `;
+
+    for (let i = 0; i < 120; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background =
+        `hsl(${Math.random() * 360},100%,50%)`;
+      c.style.animationDuration = 2 + Math.random() * 3 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
